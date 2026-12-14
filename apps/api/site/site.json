@@ -2742,7 +2742,7 @@
       "label": "Page header and texts",
       "description": "The header and the fixed texts of the Industries page.",
       "fixed": true,
-      "note": "The three figures in the header are counted by the website. The success stories shown are the entries under Insights.",
+      "note": "The two figures in the header are counted by the website. The success stories shown are the entries under Insights.",
       "fields": [
         {
           "name": "eyebrow",
@@ -3936,7 +3936,7 @@
             "lead": "Idarat HCM, the Human Capital Management arm of SIS Global, provides flexible, end-to-end HCM services designed to help organizations attract, manage, support and retain their workforce.",
             "cta": "Talk to Our HCM Team",
             "image": {
-              "asset": "case-workforce.jpg",
+              "asset": "hcm-hero.jpg",
               "alt": ""
             }
           },
@@ -4038,7 +4038,7 @@
             "lead": "Idarat HCM provides tailored recruitment and talent acquisition services designed to connect organizations with qualified professionals who meet their technical, operational and workforce requirements.",
             "cta": "Talk to Our Search Team",
             "image": {
-              "asset": "case-workforce.jpg",
+              "asset": "hcm-hero.jpg",
               "alt": ""
             }
           },
@@ -4134,7 +4134,7 @@
             "lead": "Idarat HCM provides flexible Human Capital Management and HR outsourcing services designed to support organizations throughout the employee lifecycle.",
             "cta": "Talk to Our HCM Services Team",
             "image": {
-              "asset": "case-workforce.jpg",
+              "asset": "hcm-hero.jpg",
               "alt": ""
             }
           },
@@ -4243,7 +4243,7 @@
             "lead": "My Idarat is SIS Global’s talent management platform and mobile app. It brings recruitment, employee self-service, and day-to-day workforce management together in one place.",
             "cta": "Talk to Our MY Idarat Team",
             "image": {
-              "asset": "case-workforce.jpg",
+              "asset": "hcm-hero.jpg",
               "alt": ""
             }
           },
@@ -4258,7 +4258,7 @@
             "uid": "download",
             "type": "hcm-download",
             "image": {
-              "asset": "case-workforce.jpg",
+              "asset": "hcm-hero.jpg",
               "alt": ""
             },
             "text": "Manage HR tasks wherever you are. Download the My Idarat app."
@@ -4281,7 +4281,7 @@
             "lead": "Idarat TSO, the Technical Services Operations arm of SIS Global, delivers specialized expertise and field capabilities to support critical infrastructure throughout its lifecycle.",
             "cta": "Talk to Our TSO Team",
             "image": {
-              "asset": "case-telecom.jpg",
+              "asset": "tso-hero.jpg",
               "alt": ""
             }
           },
@@ -4514,7 +4514,7 @@
             "lead": "Idarat TSO delivers technical rollout and deployment services for telecom and network infrastructure, combining experienced field teams with structured on-the-ground execution to bring infrastructure into operation efficiently and reliably.",
             "cta": "Talk to Our Rollout Team",
             "image": {
-              "asset": "case-telecom.jpg",
+              "asset": "tso-hero.jpg",
               "alt": ""
             }
           },
@@ -5326,7 +5326,7 @@
             "lead": "Idarat TSO delivers managed operations and maintenance services for telecom and critical infrastructure, combining network monitoring, field operations and structured maintenance to keep infrastructure available, reliable and performing.",
             "cta": "Talk to Our Managed Services Team",
             "image": {
-              "asset": "case-telecom.jpg",
+              "asset": "tso-hero.jpg",
               "alt": ""
             }
           },
@@ -6150,7 +6150,7 @@
             "lead": "Idarat TSO provides technical design, network planning and optimization services for telecom infrastructure, supporting new deployments, network expansion and performance improvement across live networks.",
             "cta": "Talk to Our Design Team",
             "image": {
-              "asset": "case-telecom.jpg",
+              "asset": "tso-hero.jpg",
               "alt": ""
             }
           },
@@ -6927,7 +6927,7 @@
             "lead": "Idarat TSO provides logistics, material management and operational support services that keep technical projects and field operations supplied with the equipment and materials they need.",
             "cta": "Talk to Our Logistics Team",
             "image": {
-              "asset": "case-telecom.jpg",
+              "asset": "tso-hero.jpg",
               "alt": ""
             }
           },
@@ -7688,7 +7688,7 @@
             "lead": "Identiti ICT, the technology solutions and supply arm of SIS Global, delivers integrated ICT solutions and technology products to organizations across Saudi Arabia and the region.",
             "cta": "Talk to Our ICT Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -7792,7 +7792,7 @@
             "lead": "Identiti ICT designs integrate and supports technology solutions across six capability areas, each built around real operational requirements and delivered with the expertise to make them perform.",
             "cta": "Talk to Our ICT Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -7883,7 +7883,7 @@
             "lead": "The Right Technology. From the Right Partners.",
             "cta": "Talk to Our ICT Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -7960,7 +7960,7 @@
             "lead": "Identiti brings planning, technology selection, integration and implementation together through a structured delivery approach.",
             "cta": "Talk to Our ICT Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -8011,7 +8011,7 @@
             "lead": "Every digital operation depends on the infrastructure beneath it. As organizations adopt cloud platforms, connected devices, smart systems and data-intensive applications, their networks must support greater capacity, mobility, security and operational visibility.",
             "cta": "Talk to Our Connectivity Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -8689,7 +8689,7 @@
             "lead": "Data center infrastructure and cybersecurity are increasingly inseparable. The systems that store and process an organization’s data must be built for performance, availability and resilience and protected against the threats that target them.",
             "cta": "Talk to Our Data Centers Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -9047,6 +9047,10 @@
               {
                 "title": "HPE Infrastructure Solutions",
                 "copy": "HPE technologies can support conventional data center, virtualized, edge and hybrid-cloud environments through integrated compute, storage and infrastructure-management capabilities.",
+                "image": {
+                  "asset": "product-placeholders/hpe-hardware.png",
+                  "alt": ""
+                },
                 "paragraphs": [
                   "Depending on the organization’s requirements, solutions may include HPE ProLiant servers, HPE Synergy composable infrastructure, HPE Alletra storage and HPE GreenLake-enabled infrastructure models."
                 ],
@@ -9063,6 +9067,10 @@
               {
                 "title": "Dell Technologies Infrastructure Solutions",
                 "copy": "Dell Technologies provides enterprise infrastructure platforms supporting compute, storage, virtualization, hyperconverged infrastructure and data protection.",
+                "image": {
+                  "asset": "product-placeholders/dell-business.png",
+                  "alt": ""
+                },
                 "paragraphs": [
                   "Depending on the required architecture, solutions may include Dell PowerEdge servers, Dell PowerStore storage, Dell VxRail hyperconverged infrastructure and Dell PowerProtect data-protection platforms."
                 ],
@@ -9387,7 +9395,7 @@
             "lead": "Cities, campuses, buildings and facilities generate information through their equipment, utilities and operational systems. When these technologies operate separately, teams have limited visibility and must rely on fragmented processes to manage performance, maintenance and resource consumption.",
             "cta": "Talk to Our Smart Cities Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -9858,7 +9866,7 @@
             "lead": "Organizations often manage operations through multiple independent systems, applications and data sources. This fragmentation makes it difficult to maintain a complete operational view, identify important events and coordinate action across teams.",
             "cta": "Talk to Our Operations Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -10280,7 +10288,7 @@
             "lead": "Meeting rooms, control rooms, public spaces and customer environments require audiovisual technology that is reliable, intuitive and designed around how each space is used.",
             "cta": "Talk to Our Audiovisual Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -10784,7 +10792,7 @@
             "lead": "Identiti ICT designs physical security as an integrated system, connecting surveillance, access control, intrusion detection, perimeter protection, vehicle security and centralized management technologies within a coordinated architecture.",
             "cta": "Talk to Our Physical Security Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -11244,7 +11252,7 @@
             "lead": "Technology procurement involves more than selecting a manufacturer or model. Organizations must consider user requirements, application compatibility, performance, security, standardization, warranty coverage, product availability and future expansion.",
             "cta": "Talk to Our Hardware Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -11745,7 +11753,7 @@
             "lead": "Printing and data-capture requirements vary significantly across organizations and industries. A corporate office managing document-heavy workflows has different needs from a logistics warehouse tracking thousands of shipments, a healthcare facility managing patient identification or a retail environment processing products and transactions.",
             "cta": "Talk to Our Printing Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
@@ -12256,7 +12264,7 @@
             "lead": "Software procurement involves more than selecting a product. Licensing models vary across vendors and may be based on users, devices, workloads, subscriptions, consumption or perpetual ownership.",
             "cta": "Talk to Our Software Team",
             "image": {
-              "asset": "case-ict.jpg",
+              "asset": "ict-hero.jpg",
               "alt": ""
             }
           },
