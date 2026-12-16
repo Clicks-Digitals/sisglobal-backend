@@ -7806,7 +7806,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/connectivity",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-connectivity/connectivity.webp",
                   "alt": ""
                 }
               },
@@ -8011,7 +8011,7 @@
             "lead": "Every digital operation depends on the infrastructure beneath it. As organizations adopt cloud platforms, connected devices, smart systems and data-intensive applications, their networks must support greater capacity, mobility, security and operational visibility.",
             "cta": "Talk to Our Connectivity Team",
             "image": {
-              "asset": "ict-hero.jpg",
+              "asset": "ict-connectivity/connectivity.webp",
               "alt": ""
             }
           },
@@ -8059,7 +8059,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/connectivity/enterprise-networking",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-connectivity/enterprise-networking.webp",
                   "alt": ""
                 }
               },
@@ -8069,7 +8069,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/connectivity/enterprise-wifi",
                 "image": {
-                  "asset": "industry-professional.jpg",
+                  "asset": "ict-connectivity/enterprise-wifi.webp",
                   "alt": ""
                 }
               },
@@ -8079,7 +8079,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/connectivity/indoor-cellular",
                 "image": {
-                  "asset": "industry-professional.jpg",
+                  "asset": "ict-connectivity/indoor-cellular.webp",
                   "alt": ""
                 }
               },
@@ -8089,7 +8089,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/connectivity/structured-cabling",
                 "image": {
-                  "asset": "industry-construction.jpg",
+                  "asset": "ict-connectivity/structured-cabling.webp",
                   "alt": ""
                 }
               },
@@ -8099,7 +8099,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/connectivity/network-design",
                 "image": {
-                  "asset": "sis-global-network-hero.png",
+                  "asset": "ict-connectivity/network-design.webp",
                   "alt": ""
                 }
               }
