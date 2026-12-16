@@ -7806,7 +7806,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/connectivity",
                 "image": {
-                  "asset": "ict-connectivity/connectivity.webp",
+                  "asset": "ict-sections/connectivity.jpg",
                   "alt": ""
                 }
               },
@@ -7816,7 +7816,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/data-centers",
                 "image": {
-                  "asset": "industry-energy.jpg",
+                  "asset": "ict-sections/data-centers.jpg",
                   "alt": ""
                 }
               },
@@ -7826,7 +7826,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/smart-cities",
                 "image": {
-                  "asset": "industry-construction.jpg",
+                  "asset": "ict-sections/smart-cities.jpg",
                   "alt": ""
                 }
               },
@@ -7836,7 +7836,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/intelligent-ops",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-sections/intelligent-ops.webp",
                   "alt": ""
                 }
               },
@@ -7846,7 +7846,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/audiovisual",
                 "image": {
-                  "asset": "industry-professional.jpg",
+                  "asset": "ict-sections/audiovisual.webp",
                   "alt": ""
                 }
               },
@@ -7856,7 +7856,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/physical-security",
                 "image": {
-                  "asset": "industry-oil-gas.jpg",
+                  "asset": "ict-sections/physical-security.webp",
                   "alt": ""
                 }
               }
@@ -7905,7 +7905,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/hardware",
                 "image": {
-                  "asset": "industry-transport.jpg",
+                  "asset": "ict-products/hardware.webp",
                   "alt": ""
                 }
               },
@@ -7915,7 +7915,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/printing",
                 "image": {
-                  "asset": "industry-construction.jpg",
+                  "asset": "ict-products/printing.webp",
                   "alt": ""
                 }
               },
@@ -7925,7 +7925,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/software",
                 "image": {
-                  "asset": "sis-global-network-hero.png",
+                  "asset": "ict-products/software.webp",
                   "alt": ""
                 }
               }
@@ -8011,7 +8011,7 @@
             "lead": "Every digital operation depends on the infrastructure beneath it. As organizations adopt cloud platforms, connected devices, smart systems and data-intensive applications, their networks must support greater capacity, mobility, security and operational visibility.",
             "cta": "Talk to Our Connectivity Team",
             "image": {
-              "asset": "ict-connectivity/connectivity.webp",
+              "asset": "ict-sections/connectivity.jpg",
               "alt": ""
             }
           },
@@ -8689,7 +8689,7 @@
             "lead": "Data center infrastructure and cybersecurity are increasingly inseparable. The systems that store and process an organization’s data must be built for performance, availability and resilience and protected against the threats that target them.",
             "cta": "Talk to Our Data Centers Team",
             "image": {
-              "asset": "ict-hero.jpg",
+              "asset": "ict-sections/data-centers.jpg",
               "alt": ""
             }
           },
@@ -8737,7 +8737,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/data-centers/dc-infrastructure",
                 "image": {
-                  "asset": "industry-energy.jpg",
+                  "asset": "ict-data-centers/dc-infrastructure.webp",
                   "alt": ""
                 }
               },
@@ -8747,7 +8747,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/data-centers/compute-storage",
                 "image": {
-                  "asset": "sis-global-network-hero.png",
+                  "asset": "ict-data-centers/compute-storage.webp",
                   "alt": ""
                 }
               },
@@ -8757,7 +8757,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/data-centers/backup-recovery",
                 "image": {
-                  "asset": "industry-construction.jpg",
+                  "asset": "ict-data-centers/backup-recovery.webp",
                   "alt": ""
                 }
               },
@@ -8767,7 +8767,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/data-centers/cybersecurity",
                 "image": {
-                  "asset": "industry-oil-gas.jpg",
+                  "asset": "ict-data-centers/cybersecurity.webp",
                   "alt": ""
                 }
               },
@@ -8777,7 +8777,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/data-centers/identity-access",
                 "image": {
-                  "asset": "industry-professional.jpg",
+                  "asset": "ict-data-centers/identity-access.webp",
                   "alt": ""
                 }
               },
@@ -8787,7 +8787,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/data-centers/security-operations",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-data-centers/security-operations.webp",
                   "alt": ""
                 }
               }
@@ -9395,7 +9395,7 @@
             "lead": "Cities, campuses, buildings and facilities generate information through their equipment, utilities and operational systems. When these technologies operate separately, teams have limited visibility and must rely on fragmented processes to manage performance, maintenance and resource consumption.",
             "cta": "Talk to Our Smart Cities Team",
             "image": {
-              "asset": "ict-hero.jpg",
+              "asset": "ict-sections/smart-cities.jpg",
               "alt": ""
             }
           },
@@ -9443,7 +9443,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/smart-cities/smart-city-infrastructure",
                 "image": {
-                  "asset": "industry-construction.jpg",
+                  "asset": "ict-smart-cities/smart-city-infrastructure.webp",
                   "alt": ""
                 }
               },
@@ -9453,7 +9453,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/smart-cities/smart-buildings",
                 "image": {
-                  "asset": "industry-construction.jpg",
+                  "asset": "ict-smart-cities/smart-buildings.webp",
                   "alt": ""
                 }
               },
@@ -9463,7 +9463,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/smart-cities/iot-operations",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-smart-cities/iot-operations.webp",
                   "alt": ""
                 }
               },
@@ -9473,7 +9473,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/smart-cities/energy-utilities",
                 "image": {
-                  "asset": "industry-energy.jpg",
+                  "asset": "ict-smart-cities/energy-utilities.webp",
                   "alt": ""
                 }
               },
@@ -9483,7 +9483,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/smart-cities/digital-twins",
                 "image": {
-                  "asset": "sis-global-network-hero.png",
+                  "asset": "ict-smart-cities/digital-twins.webp",
                   "alt": ""
                 }
               }
@@ -9866,7 +9866,7 @@
             "lead": "Organizations often manage operations through multiple independent systems, applications and data sources. This fragmentation makes it difficult to maintain a complete operational view, identify important events and coordinate action across teams.",
             "cta": "Talk to Our Operations Team",
             "image": {
-              "asset": "ict-hero.jpg",
+              "asset": "ict-sections/intelligent-ops.webp",
               "alt": ""
             }
           },
@@ -9914,7 +9914,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/intelligent-ops/command-control",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-operations/command-control.webp",
                   "alt": ""
                 }
               },
@@ -9924,7 +9924,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/intelligent-ops/ai-vision",
                 "image": {
-                  "asset": "industry-professional.jpg",
+                  "asset": "ict-operations/ai-vision.webp",
                   "alt": ""
                 }
               },
@@ -9934,7 +9934,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/intelligent-ops/process-automation",
                 "image": {
-                  "asset": "case-workforce.jpg",
+                  "asset": "ict-operations/process-automation.webp",
                   "alt": ""
                 }
               },
@@ -9944,7 +9944,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/intelligent-ops/systems-integration",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-operations/systems-integration.jpg",
                   "alt": ""
                 }
               }
@@ -10288,7 +10288,7 @@
             "lead": "Meeting rooms, control rooms, public spaces and customer environments require audiovisual technology that is reliable, intuitive and designed around how each space is used.",
             "cta": "Talk to Our Audiovisual Team",
             "image": {
-              "asset": "ict-hero.jpg",
+              "asset": "ict-sections/audiovisual.webp",
               "alt": ""
             }
           },
@@ -10336,7 +10336,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/audiovisual/av-design",
                 "image": {
-                  "asset": "industry-professional.jpg",
+                  "asset": "ict-audiovisual/av-design.webp",
                   "alt": ""
                 }
               },
@@ -10346,7 +10346,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/audiovisual/video-walls",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-audiovisual/video-walls.webp",
                   "alt": ""
                 }
               },
@@ -10356,7 +10356,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/audiovisual/meeting-rooms",
                 "image": {
-                  "asset": "industry-professional.jpg",
+                  "asset": "ict-audiovisual/meeting-rooms.webp",
                   "alt": ""
                 }
               },
@@ -10366,7 +10366,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/audiovisual/digital-signage",
                 "image": {
-                  "asset": "industry-construction.jpg",
+                  "asset": "ict-audiovisual/digital-signage.webp",
                   "alt": ""
                 }
               },
@@ -10376,7 +10376,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/audiovisual/professional-audio",
                 "image": {
-                  "asset": "industry-oil-gas.jpg",
+                  "asset": "ict-audiovisual/professional-audio.webp",
                   "alt": ""
                 }
               }
@@ -10792,7 +10792,7 @@
             "lead": "Identiti ICT designs physical security as an integrated system, connecting surveillance, access control, intrusion detection, perimeter protection, vehicle security and centralized management technologies within a coordinated architecture.",
             "cta": "Talk to Our Physical Security Team",
             "image": {
-              "asset": "ict-hero.jpg",
+              "asset": "ict-sections/physical-security.webp",
               "alt": ""
             }
           },
@@ -10840,7 +10840,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/physical-security/cctv",
                 "image": {
-                  "asset": "industry-oil-gas.jpg",
+                  "asset": "ict-security/cctv.webp",
                   "alt": ""
                 }
               },
@@ -10850,7 +10850,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/physical-security/access-control",
                 "image": {
-                  "asset": "industry-professional.jpg",
+                  "asset": "ict-security/access-control.webp",
                   "alt": ""
                 }
               },
@@ -10860,7 +10860,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/physical-security/intrusion-perimeter",
                 "image": {
-                  "asset": "industry-construction.jpg",
+                  "asset": "ict-security/intrusion-perimeter.webp",
                   "alt": ""
                 }
               },
@@ -10870,7 +10870,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/physical-security/vehicle-barrier",
                 "image": {
-                  "asset": "industry-transport.jpg",
+                  "asset": "ict-security/vehicle-barrier.webp",
                   "alt": ""
                 }
               },
@@ -10880,7 +10880,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/physical-security/security-management",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-security/security-management.webp",
                   "alt": ""
                 }
               }
@@ -11252,7 +11252,7 @@
             "lead": "Technology procurement involves more than selecting a manufacturer or model. Organizations must consider user requirements, application compatibility, performance, security, standardization, warranty coverage, product availability and future expansion.",
             "cta": "Talk to Our Hardware Team",
             "image": {
-              "asset": "ict-hero.jpg",
+              "asset": "ict-products/hardware.webp",
               "alt": ""
             }
           },
@@ -11300,7 +11300,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/hardware/end-user-computing",
                 "image": {
-                  "asset": "industry-transport.jpg",
+                  "asset": "ict-products/end-user-computing.webp",
                   "alt": ""
                 }
               },
@@ -11310,7 +11310,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/hardware/workstations-displays",
                 "image": {
-                  "asset": "industry-construction.jpg",
+                  "asset": "ict-products/workstations-displays.webp",
                   "alt": ""
                 }
               },
@@ -11320,7 +11320,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/hardware/servers-storage",
                 "image": {
-                  "asset": "industry-energy.jpg",
+                  "asset": "ict-products/servers-storage.webp",
                   "alt": ""
                 }
               },
@@ -11330,7 +11330,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/hardware/networking-power",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-products/networking-power.webp",
                   "alt": ""
                 }
               }
@@ -11753,7 +11753,7 @@
             "lead": "Printing and data-capture requirements vary significantly across organizations and industries. A corporate office managing document-heavy workflows has different needs from a logistics warehouse tracking thousands of shipments, a healthcare facility managing patient identification or a retail environment processing products and transactions.",
             "cta": "Talk to Our Printing Team",
             "image": {
-              "asset": "ict-hero.jpg",
+              "asset": "ict-products/printing.webp",
               "alt": ""
             }
           },
@@ -11801,7 +11801,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/printing/business-printing",
                 "image": {
-                  "asset": "industry-construction.jpg",
+                  "asset": "ict-products/business-printing.webp",
                   "alt": ""
                 }
               },
@@ -11811,7 +11811,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/printing/document-scanning",
                 "image": {
-                  "asset": "industry-oil-gas.jpg",
+                  "asset": "ict-products/document-scanning.webp",
                   "alt": ""
                 }
               },
@@ -11821,7 +11821,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/printing/large-format",
                 "image": {
-                  "asset": "industry-construction.jpg",
+                  "asset": "ict-products/large-format.webp",
                   "alt": ""
                 }
               },
@@ -11831,7 +11831,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/printing/barcode-capture",
                 "image": {
-                  "asset": "industry-transport.jpg",
+                  "asset": "ict-products/barcode-capture.webp",
                   "alt": ""
                 }
               }
@@ -12264,7 +12264,7 @@
             "lead": "Software procurement involves more than selecting a product. Licensing models vary across vendors and may be based on users, devices, workloads, subscriptions, consumption or perpetual ownership.",
             "cta": "Talk to Our Software Team",
             "image": {
-              "asset": "ict-hero.jpg",
+              "asset": "ict-products/software.webp",
               "alt": ""
             }
           },
@@ -12313,7 +12313,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/software/productivity-licensing",
                 "image": {
-                  "asset": "sis-global-network-hero.png",
+                  "asset": "ict-products/productivity-licensing.webp",
                   "alt": ""
                 }
               },
@@ -12323,7 +12323,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/software/cloud-platforms",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-products/cloud-platforms.webp",
                   "alt": ""
                 }
               },
@@ -12333,7 +12333,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/software/security-protection",
                 "image": {
-                  "asset": "industry-oil-gas.jpg",
+                  "asset": "ict-products/security-protection.webp",
                   "alt": ""
                 }
               },
@@ -12343,7 +12343,7 @@
                 "cta": "Learn More",
                 "href": "/what-we-do/ict/software/infrastructure-apps",
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "ict-products/infrastructure-apps.webp",
                   "alt": ""
                 }
               }
