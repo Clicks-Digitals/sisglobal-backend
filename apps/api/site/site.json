@@ -3327,7 +3327,7 @@
                   "to": "/what-we-do/hcm"
                 },
                 "image": {
-                  "asset": "case-workforce.jpg",
+                  "asset": "home-hcm.jpg",
                   "alt": ""
                 }
               },
@@ -3341,7 +3341,7 @@
                   "to": "/what-we-do/tso"
                 },
                 "image": {
-                  "asset": "case-telecom.jpg",
+                  "asset": "home-tso.jpg",
                   "alt": ""
                 }
               },
@@ -3355,7 +3355,7 @@
                   "to": "/what-we-do/ict"
                 },
                 "image": {
-                  "asset": "case-ict.jpg",
+                  "asset": "home-ict.jpg",
                   "alt": ""
                 }
               }
@@ -3451,7 +3451,7 @@
                   "to": "/vacancies"
                 },
                 "image": {
-                  "asset": "home-careers.jpg",
+                  "asset": "home-work.jpg",
                   "alt": ""
                 }
               },
@@ -4156,7 +4156,7 @@
                 "copy": "Manage essential employee administration throughout the workforce lifecycle, helping organizations maintain accurate records, consistent processes and efficient day-to-day HR operations.",
                 "scope": "Employment contracts · Employee records & files · HR documentation · Personnel administration · Employee support & HR helpdesk",
                 "image": {
-                  "asset": "case-workforce.jpg",
+                  "asset": "hcm-services/employee.jpg",
                   "alt": ""
                 }
               },
@@ -4165,7 +4165,7 @@
                 "copy": "Support accurate and timely payroll, compensation and employee benefits administration while helping organizations manage key statutory and workforce requirements.",
                 "scope": "Payroll processing · WPS administration · GOSI administration · Compensation administration · Medical insurance · Employee benefits administration",
                 "image": {
-                  "asset": "industry-finance.jpg",
+                  "asset": "hcm-services/payroll.jpg",
                   "alt": ""
                 }
               },
@@ -4174,7 +4174,7 @@
                 "copy": "Support organizations in managing workforce-related government processes, regulatory requirements and employee mobility across Saudi Arabia, helping maintain compliant and efficient workforce operations.",
                 "scope": "Qiwa · Mudad · Muqeem · MHRSD requirements · Saudization & Nitaqat monitoring · Visa processing · Iqama administration · Work permits · Renewals · Employee transfers · Regulatory documentation",
                 "image": {
-                  "asset": "industry-government.jpg",
+                  "asset": "hcm-services/government.jpg",
                   "alt": ""
                 }
               },
@@ -4183,7 +4183,7 @@
                 "copy": "Support the day-to-day management of your workforce through structured HR processes and workforce insights that help maintain efficient and consistent operations.",
                 "scope": "Attendance & timesheets · Leave administration · Performance management support · Employee relations · Workforce reporting · HR analytics",
                 "image": {
-                  "asset": "industry-professional.jpg",
+                  "asset": "hcm-services/workforce.jpg",
                   "alt": ""
                 }
               },
@@ -4192,7 +4192,7 @@
                 "copy": "Manage employees through a structured process that supports accurate settlements, required documentation and a consistent transition out of the organization.",
                 "scope": "Employee exit administration · Final settlement processing · End-of-service calculations · Exit documentation · Exit formalities",
                 "image": {
-                  "asset": "home-careers.jpg",
+                  "asset": "hcm-services/offboarding.jpg",
                   "alt": ""
                 }
               }
@@ -15703,7 +15703,7 @@
               "The result is a clearer path from site ready to site live — with the documentation operators need at handover."
             ],
             "photo": {
-              "asset": "case-telecom.jpg",
+              "asset": "stories/sheraton.jpg",
               "alt": ""
             }
           },
@@ -15725,7 +15725,7 @@
               "The operating model can expand or step back as the programme changes, without forcing a permanent in-house build for every HR function."
             ],
             "photo": {
-              "asset": "case-workforce.jpg",
+              "asset": "stories/samref.jpg",
               "alt": ""
             }
           },
@@ -15747,7 +15747,7 @@
               "Vendor-backed delivery and support after handover are what make the new estate operable, not just installed."
             ],
             "photo": {
-              "asset": "case-ict.jpg",
+              "asset": "stories/novotel.jpg",
               "alt": ""
             }
           }
