@@ -9,6 +9,7 @@ urlpatterns = [
     path("forms/<slug:form>/", forms.SubmitView.as_view()),
     path("sitemap.xml", public.SitemapView.as_view()),
     path("robots.txt", public.RobotsView.as_view()),
+    path("seo/head/", public.SeoHeadView.as_view()),
     # CMS sign-in
     path("auth/login/", auth.LoginView.as_view()),
     path("auth/logout/", auth.LogoutView.as_view()),

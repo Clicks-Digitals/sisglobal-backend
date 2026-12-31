@@ -426,6 +426,48 @@ class SeoTests(ManageTestCase):
         self.assertNotIn("<loc>", APIClient().get("/sitemap.xml").content.decode())
         self.assertIn("Disallow: /", APIClient().get("/robots.txt").content.decode())
 
+    def test_head_for_each_address(self):
+        def head(path):
+            response = APIClient().get("/api/seo/head/", {"path": path})
+            self.assertEqual(response.status_code, 200)
+            return response.data
+
+        client = self.client_for("publisher")
+        # Before anything is saved: pages are still named after themselves.
+        self.assertEqual(head("/about")["title"], "About Us")
+        self.assertEqual(head("/")["title"], "SIS Global")
+
+        value = {
+            "global": {"siteUrl": "https://sisglobal.com", "titleSuffix": " | SIS Global", "description": "Default", "indexing": True},
+            "pages": {"/about": {"title": "About SIS", "description": "Who we are"}, "/vacancies": {"noindex": True}},
+            "redirects": [{"id": "r1", "from": "/careers", "to": "/vacancies"}],
+        }
+        self.assertEqual(client.put("/api/cms/seo/", {"value": value}, format="json").status_code, 200)
+
+        about = head("/about/")
+        self.assertEqual(about["status"], 200)
+        self.assertEqual(about["title"], "About SIS | SIS Global")
+        self.assertEqual(about["description"], "Who we are")
+        self.assertEqual(about["canonical"], "https://sisglobal.com/about")
+        self.assertEqual(about["ogTitle"], "About SIS")
+        self.assertEqual(about["robots"], "")
+
+        entry = head("/vacancies/field-engineer")
+        self.assertEqual(entry["status"], 200)
+        self.assertTrue(entry["title"].endswith(" | SIS Global"))
+        self.assertEqual(entry["description"], "Default")
+
+        self.assertEqual(head("/vacancies")["robots"], "noindex, nofollow")
+        self.assertEqual(head("/")["canonical"], "https://sisglobal.com")
+        self.assertEqual(head("/careers"), {"status": 301, "location": "https://sisglobal.com/vacancies"})
+
+        missing = head("/no-such-page")
+        self.assertEqual(missing["status"], 404)
+        self.assertEqual(missing["robots"], "noindex, nofollow")
+
+        client.post("/api/cms/pages/visibility/", {"path": "/about", "hidden": True}, format="json")
+        self.assertEqual(head("/about"), {"status": 302, "location": "https://sisglobal.com/"})
+
     def test_refuses_redirects_that_loop_and_rules_that_are_not_rules(self):
         client = self.client_for("publisher")
         for bad in (

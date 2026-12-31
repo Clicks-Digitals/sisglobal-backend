@@ -1,11 +1,13 @@
 from xml.sax.saxutils import escape
 
+from django.core.cache import cache
 from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from ..models import MediaAsset
 from ..services import content, siteconfig
 from ..services import pages as pages_service
 
@@ -96,6 +98,91 @@ class SitemapView(APIView):
         response = HttpResponse("\n".join(lines) + "\n", content_type="application/xml; charset=utf-8")
         response["Cache-Control"] = "public, max-age=300"
         return response
+
+
+def _clean_path(raw: str) -> str:
+    path = "/" + raw.split("?")[0].split("#")[0].strip().lstrip("/")
+    return path.rstrip("/") or "/"
+
+
+def _absolute(site_url: str, address: str) -> str:
+    return f"{site_url}{address}" if address.startswith("/") and site_url else address
+
+
+class SeoHeadView(APIView):
+    """What belongs in the <head> of one address, and the status it should be served with.
+
+    The website's edge middleware asks this for every page it serves, so search
+    engines and link previews (which do not run JavaScript) see the same title,
+    description and picture the website sets in the browser. The rules match the
+    website's SiteHead component; a page with no meta title is named after itself.
+
+        GET /api/seo/head/?path=/about
+    """
+
+    authentication_classes: list = []
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        path = _clean_path(request.query_params.get("path", "/"))
+        version = content.content_version()
+        key = f"seo-head:{version}:{path}"
+        body = cache.get(key)
+        if body is None:
+            body = self._head(request, path)
+            cache.set(key, body, 600)
+        response = Response(body)
+        # Short, because a publish in the CMS should reach shared links quickly.
+        response["Cache-Control"] = "public, max-age=60"
+        return response
+
+    def _head(self, request, path: str) -> dict:
+        seo = siteconfig.current(siteconfig.SEO)
+        general = siteconfig.current(siteconfig.SETTINGS)["general"]
+        site_name = general.get("siteName") or "SIS Global"
+        site_url = seo["global"]["siteUrl"]
+
+        redirect = next((item for item in seo["redirects"] if item["from"] == path), None)
+        if redirect and redirect["to"].split("?")[0].split("#")[0].rstrip("/") != path:
+            return {"status": 301, "location": _absolute(site_url, redirect["to"])}
+        if path != "/" and pages_service.hidden_by(path, siteconfig.hidden_paths()):
+            return {"status": 302, "location": _absolute(site_url, "/")}
+
+        names = {row["path"]: row["title"] for row in pages_service.public_paths()}
+        if path not in names:
+            return {
+                "status": 404,
+                "title": f"Page not found{seo['global']['titleSuffix']}" if seo["global"]["titleSuffix"] else site_name,
+                "robots": "noindex, nofollow",
+            }
+
+        page = seo["pages"].get(path, {})
+        # Untitled pages are named after themselves; the home page's name (“Home”) says nothing, so it gets the site's.
+        name = page.get("title") or (names[path] if path != "/" else "")
+        title = f"{name}{seo['global']['titleSuffix']}" if name else site_name
+        description = page.get("description") or seo["global"]["description"] or general.get("description") or ""
+        canonical = page.get("canonical") or ""
+        address = _absolute(site_url, canonical) if canonical else (site_url and f"{site_url}{'' if path == '/' else path}")
+        image_ref = page.get("image") or seo["global"]["image"]
+        image = ""
+        if image_ref and image_ref.get("media"):
+            asset = MediaAsset.objects.filter(id=image_ref["media"]).first()
+            if asset:
+                image = request.build_absolute_uri(asset.file.url)
+        return {
+            "status": 200,
+            "title": title,
+            "description": description,
+            "robots": "" if seo["global"]["indexing"] and not page.get("noindex") else "noindex, nofollow",
+            "canonical": address,
+            "ogType": "website",
+            "ogSiteName": site_name,
+            "ogTitle": page.get("ogTitle") or name or site_name,
+            "ogDescription": page.get("ogDescription") or description,
+            "ogImage": image,
+            "ogImageAlt": (image_ref or {}).get("alt", "") if image else "",
+            "twitterCard": "summary_large_image" if image else "summary",
+        }
 
 
 class RobotsView(APIView):

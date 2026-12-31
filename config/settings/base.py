@@ -128,6 +128,10 @@ EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="webmaster@localhost")
 EMAIL_TIMEOUT = 10
+# Microsoft 365 through the Graph API (EMAIL_BACKEND=apps.api.mail.GraphEmailBackend). See apps/api/mail.py.
+MS_GRAPH_TENANT_ID = env("MS_GRAPH_TENANT_ID", default="")
+MS_GRAPH_CLIENT_ID = env("MS_GRAPH_CLIENT_ID", default="")
+MS_GRAPH_CLIENT_SECRET = env("MS_GRAPH_CLIENT_SECRET", default="")
 
 # The address of the CMS panel, used for links in invitation emails.
 CMS_URL = env("CMS_URL", default="").rstrip("/")
