@@ -114,24 +114,30 @@ CMS_SANDBOX = env.bool("CMS_SANDBOX", default=False)
 # that outlives a deployment, away from MEDIA_ROOT and PRIVATE_ROOT.
 CMS_BACKUP_DIR = env("CMS_BACKUP_DIR", default=str(BASE_DIR / "backups"))
 
-# Email: invitations and form notifications. Nothing is sent until a mail server
-# is configured here; the CMS then shows one-time links to copy instead.
-EMAIL_HOST = env("EMAIL_HOST", default="")
-# For local testing, mail can be written to files instead of being sent:
+# Email: invitations and form notifications, sent from info@sisglobal.net through
+# Microsoft 365 (the Graph API, see apps/api/mail.py). Everything is set here except
+# the Azure app's client secret, which must never be committed (this repository is
+# public): set MS_GRAPH_CLIENT_SECRET on the server and mail starts going out.
+# Until it is set nothing is sent, and the CMS shows one-time links to copy instead.
+MS_GRAPH_TENANT_ID = env("MS_GRAPH_TENANT_ID", default="3e60a9a6-1830-47d4-b994-19fdd4e5d6ff")
+MS_GRAPH_CLIENT_ID = env("MS_GRAPH_CLIENT_ID", default="b2f81adf-bcf6-41ca-8629-6d24b76be372")
+MS_GRAPH_CLIENT_SECRET = env("MS_GRAPH_CLIENT_SECRET", default="")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="SIS Global <info@sisglobal.net>")
+
+# Another transport can still be chosen, e.g. SMTP (EMAIL_HOST=…) or, for local testing,
 #   EMAIL_BACKEND=django.core.mail.backends.filebased.EmailBackend  EMAIL_FILE_PATH=/some/folder
-EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.smtp.EmailBackend")
+EMAIL_HOST = env("EMAIL_HOST", default="")
+EMAIL_BACKEND = env(
+    "EMAIL_BACKEND",
+    default="apps.api.mail.GraphEmailBackend" if MS_GRAPH_CLIENT_SECRET else "django.core.mail.backends.smtp.EmailBackend",
+)
 EMAIL_FILE_PATH = env("EMAIL_FILE_PATH", default="")
 EMAIL_HOST_CONFIGURED = bool(EMAIL_HOST) or not EMAIL_BACKEND.endswith("smtp.EmailBackend")
 EMAIL_PORT = env.int("EMAIL_PORT", default=587)
 EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="webmaster@localhost")
 EMAIL_TIMEOUT = 10
-# Microsoft 365 through the Graph API (EMAIL_BACKEND=apps.api.mail.GraphEmailBackend). See apps/api/mail.py.
-MS_GRAPH_TENANT_ID = env("MS_GRAPH_TENANT_ID", default="")
-MS_GRAPH_CLIENT_ID = env("MS_GRAPH_CLIENT_ID", default="")
-MS_GRAPH_CLIENT_SECRET = env("MS_GRAPH_CLIENT_SECRET", default="")
 
 # The address of the CMS panel, used for links in invitation emails.
 CMS_URL = env("CMS_URL", default="").rstrip("/")

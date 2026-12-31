@@ -2,15 +2,10 @@
 
 Microsoft 365 turns off password sign-in for SMTP, so mail goes out through the
 Microsoft Graph API instead, signed in as an app registered in Azure with the
-Mail.Send application permission. Turn it on with:
+Mail.Send application permission.
 
-    EMAIL_BACKEND=apps.api.mail.GraphEmailBackend
-    MS_GRAPH_TENANT_ID=...      Directory (tenant) ID
-    MS_GRAPH_CLIENT_ID=...      Application (client) ID
-    MS_GRAPH_CLIENT_SECRET=...  The client secret's Value (not its ID)
-    DEFAULT_FROM_EMAIL=SIS Global <info@sisglobal.net>
-
-The mailbox in DEFAULT_FROM_EMAIL is the one the mail is sent from.
+The tenant, app and sender (DEFAULT_FROM_EMAIL) are set in config/settings/base.py.
+Setting MS_GRAPH_CLIENT_SECRET on the server is all it takes to turn this on.
 """
 
 import base64
