@@ -115,12 +115,13 @@ CMS_SANDBOX = env.bool("CMS_SANDBOX", default=False)
 CMS_BACKUP_DIR = env("CMS_BACKUP_DIR", default=str(BASE_DIR / "backups"))
 
 # Email: invitations and form notifications, sent from info@sisglobal.net through
-# Microsoft 365 (the Graph API, see apps/api/mail.py). Everything is set here except the
-# Azure app's client secret: GitHub refuses to store it in this public repository, so set
-# MS_GRAPH_CLIENT_SECRET on the server and mail starts going out.
+# Microsoft 365 (the Graph API, see apps/api/mail.py). Everything is set here, so the
+# server needs no mail settings; any of these can still be overridden from the environment.
+# The client secret is committed at the owner's request. If Microsoft revokes it, create a
+# new one in Azure and replace it here (or set MS_GRAPH_CLIENT_SECRET on the server).
 MS_GRAPH_TENANT_ID = env("MS_GRAPH_TENANT_ID", default="3e60a9a6-1830-47d4-b994-19fdd4e5d6ff")
 MS_GRAPH_CLIENT_ID = env("MS_GRAPH_CLIENT_ID", default="b2f81adf-bcf6-41ca-8629-6d24b76be372")
-MS_GRAPH_CLIENT_SECRET = env("MS_GRAPH_CLIENT_SECRET", default="")
+MS_GRAPH_CLIENT_SECRET = env("MS_GRAPH_CLIENT_SECRET", default="bsU8Q~i_wCiEGQM~M-1E2UcwZVmO5iRAzuD1ybos")
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="SIS Global <info@sisglobal.net>")
 
 # Another transport can still be chosen, e.g. SMTP (EMAIL_HOST=…) or, for local testing,
