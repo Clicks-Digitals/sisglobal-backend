@@ -832,30 +832,45 @@ class EmailTests(ManageTestCase):
         self.assertTrue(saved.data["emailReady"])
         return client
 
-    def test_a_new_enquiry_is_emailed_to_the_addresses_in_settings(self):
+    def test_a_new_enquiry_is_emailed_to_the_team_and_confirmed_to_the_visitor(self):
         self.notify(["office@example.test", "sales@example.test"])
         body = {"name": "Layla Hassan", "email": "layla@example.com", "company": "Example Co", "interest": "Idarat HCM", "message": "Please call me.", "page": "/contact"}
         self.assertEqual(APIClient().post("/api/forms/contact/", body, format="json").status_code, 201)
 
-        self.assertEqual(len(mail.outbox), 1)
-        message = mail.outbox[0]
-        self.assertEqual(message.to, ["office@example.test", "sales@example.test"])
-        self.assertEqual(message.from_email, "cms@example.test")
-        self.assertIn("Layla Hassan", message.subject)
-        self.assertIn("Please call me.", message.body)
+        self.assertEqual(len(mail.outbox), 2)
+        team, visitor = mail.outbox
+        self.assertEqual(team.to, ["office@example.test", "sales@example.test"])
+        self.assertEqual(team.from_email, "cms@example.test")
+        self.assertEqual(team.reply_to, ["layla@example.com"])
+        self.assertIn("Layla Hassan", team.subject)
+        self.assertIn("Please call me.", team.body)
+
+        self.assertEqual(visitor.to, ["layla@example.com"])
+        self.assertIn("received your message", visitor.subject)
+        self.assertIn("Dear Layla,", visitor.body)
+        self.assertNotIn("Please call me.", visitor.body)
 
     def test_an_application_names_its_attachment_without_sending_it(self):
         self.notify(["hr@example.test"])
         body = {"name": "Omar Saleh", "email": "omar@example.com", "phone": "+966 5", "vacancy": "field-engineer", "cv": pdf("cv.pdf")}
         self.assertEqual(APIClient().post("/api/forms/application/", body, format="multipart").status_code, 201)
-        message = mail.outbox[0]
-        self.assertIn("cv.pdf", message.body)
-        self.assertEqual(message.attachments, [])
+        team, visitor = mail.outbox
+        self.assertIn("cv.pdf", team.body)
+        self.assertEqual(team.attachments, [])
+        self.assertEqual(visitor.to, ["omar@example.com"])
+        self.assertIn("application", visitor.subject)
 
-    def test_nothing_is_sent_when_no_address_is_listed(self):
+    def test_with_no_address_listed_the_team_hears_through_the_sending_mailbox(self):
         self.notify([])
         body = {"name": "Layla Hassan", "email": "layla@example.com", "company": "Example Co", "interest": "Idarat HCM", "message": "Hello.", "page": "/contact"}
         self.assertEqual(APIClient().post("/api/forms/contact/", body, format="json").status_code, 201)
+        self.assertEqual([message.to for message in mail.outbox], [["cms@example.test"], ["layla@example.com"]])
+
+    def test_nothing_is_sent_without_a_mail_transport(self):
+        self.notify(["office@example.test"])
+        body = {"name": "Layla Hassan", "email": "layla@example.com", "company": "Example Co", "interest": "Idarat HCM", "message": "Hello.", "page": "/contact"}
+        with override_settings(EMAIL_HOST_CONFIGURED=False):
+            self.assertEqual(APIClient().post("/api/forms/contact/", body, format="json").status_code, 201)
         self.assertEqual(mail.outbox, [])
 
     def test_an_invitation_and_a_password_reset_are_emailed_with_a_working_link(self):

@@ -3,11 +3,12 @@
 import csv
 import io
 import uuid
+from email.utils import parseaddr
 
 from django.conf import settings as django_settings
 from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
-from django.core.mail import send_mail
+from django.core.mail import EmailMessage
 from django.core.validators import validate_email
 from django.db.models import Count, Q
 from django.http import FileResponse, Http404, HttpResponse
@@ -73,24 +74,53 @@ def _vacancy_title(slug: str) -> str | None:
     return None
 
 
-def _notify(submission: Submission) -> None:
-    """Tell the addresses listed under Settings that something arrived. Never holds up the visitor."""
-    recipients = siteconfig.current(siteconfig.SETTINGS)["integrations"].get("notifyEmails", [])
-    if not recipients or not django_settings.EMAIL_HOST_CONFIGURED:
+def _send(subject: str, body: str, to: list[str], reply_to: list[str] | None = None) -> None:
+    """Sends one email, if the server can. A failure never holds up or undoes a submission."""
+    if not to or not django_settings.EMAIL_HOST_CONFIGURED:
         return
+    try:
+        EmailMessage(subject, body, None, to, reply_to=reply_to).send(fail_silently=True)
+    except Exception:  # noqa: BLE001 - the submission is stored either way.
+        pass
+
+
+def _notify(submission: Submission) -> None:
+    """Tell the team that something arrived: the addresses listed under Settings, or else the sending mailbox."""
+    recipients = siteconfig.current(siteconfig.SETTINGS)["integrations"].get("notifyEmails", [])
+    if not recipients:
+        mailbox = parseaddr(django_settings.DEFAULT_FROM_EMAIL)[1]
+        recipients = [mailbox] if mailbox and not mailbox.endswith("@localhost") else []
     lines = [f"{field['label']}: {field['value']}" for field in submission.fields if field["value"]]
     if submission.attachment_name:
         lines.append(f"Attachment: {submission.attachment_name} (open it in the CMS)")
-    try:
-        send_mail(
-            f"New {FORMS[submission.form]['label'].lower()} from {submission.name}",
-            "\n".join(lines) + "\n\nOpen the CMS, Forms, to reply or archive it.\n",
-            None,
-            recipients,
-            fail_silently=True,
+    _send(
+        f"New {FORMS[submission.form]['label'].lower()} from {submission.name}",
+        "\n".join(lines) + "\n\nReply to this email to answer them, or open the CMS, Forms, to archive it.\n",
+        recipients,
+        reply_to=[submission.email],
+    )
+
+
+def _confirm(submission: Submission) -> None:
+    """Let the person who filled in the form know it arrived."""
+    general = siteconfig.current(siteconfig.SETTINGS)["general"]
+    site_name = general.get("siteName") or "SIS Global"
+    first_name = submission.name.split()[0] if submission.name.split() else submission.name
+    if submission.form == "application":
+        vacancy = next((field["value"] for field in submission.fields if field["label"] == "Vacancy"), "")
+        subject = f"We received your application{f' for {vacancy}' if vacancy else ''}"
+        middle = (
+            f"Thank you for applying{f' for the {vacancy} role' if vacancy else ''} at {site_name}. "
+            "Our recruitment team will review your application and CV, and will contact you if your profile matches the role."
         )
-    except Exception:  # noqa: BLE001 - the submission is stored either way.
-        pass
+    else:
+        subject = f"We received your message | {site_name}"
+        middle = (
+            f"Thank you for contacting {site_name}. We have received your enquiry, "
+            "and the right specialist will get back to you shortly."
+        )
+    body = f"Dear {first_name},\n\n{middle}\n\nKind regards,\nThe {site_name} team\n"
+    _send(subject, body, [submission.email])
 
 
 class SubmitView(APIView):
@@ -155,6 +185,7 @@ class SubmitView(APIView):
         submission.fields = fields
         submission.save()
         _notify(submission)
+        _confirm(submission)
         return Response({"received": True}, status=status.HTTP_201_CREATED)
 
 
